@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Tax Calculator</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+            overflow:hidden;
+        }
+
+        .container{
+            width:420px;
+            padding:35px;
+            border-radius:25px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            box-shadow:0 10px 30px rgba(0,0,0,0.4);
+            text-align:center;
+            color:white;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        h1{
+            font-size:34px;
+            margin-bottom:10px;
+        }
+
+        .quote{
+            font-size:14px;
+            color:#ddd;
+            margin-bottom:25px;
+            font-style:italic;
+        }
+
+        .input-box{
+            position:relative;
+        }
+
+        .input-box i{
+            position:absolute;
+            top:18px;
+            left:15px;
+            color:#555;
+        }
+
+        input{
+            width:100%;
+            padding:15px 15px 15px 45px;
+            border:none;
+            outline:none;
+            border-radius:12px;
+            font-size:18px;
+            margin-bottom:20px;
+        }
+
+        button{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:12px;
+            background: linear-gradient(to right,#00c6ff,#0072ff);
+            color:white;
+            font-size:18px;
+            cursor:pointer;
+            transition:0.4s;
+            font-weight:bold;
+        }
+
+        button:hover{
+            transform:scale(1.03);
+            box-shadow:0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .result{
+            margin-top:25px;
+            padding:25px;
+            border-radius:18px;
+            background: rgba(255,255,255,0.12);
+            text-align:left;
+            line-height:2;
+            font-size:18px;
+            display:none;
+            animation: showResult 0.5s ease;
+        }
+
+        @keyframes showResult{
+            from{
+                opacity:0;
+                transform:scale(0.9);
+            }
+            to{
+                opacity:1;
+                transform:scale(1);
+            }
+        }
+
+        .result h2{
+            text-align:center;
+            margin-bottom:15px;
+            color:#00ffcc;
+        }
+
+        .highlight{
+            color:#00ffcc;
+            font-weight:bold;
+        }
+
+        .tax-bar{
+            width:100%;
+            height:12px;
+            background:#ccc;
+            border-radius:10px;
+            margin-top:15px;
+            overflow:hidden;
+        }
+
+        .progress{
+            height:100%;
+            width:0%;
+            background: linear-gradient(to right,#00ffcc,#00c6ff);
+            border-radius:10px;
+            transition:1s;
+        }
+
+        .footer{
+            margin-top:20px;
+            font-size:13px;
+            color:#ccc;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1><i class="fa-solid fa-calculator"></i> Smart Tax Calculator</h1>
+
+        <p class="quote">
+            "Financial planning today creates a better tomorrow."
+        </p>
+
+        <div class="input-box">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+
+            <input type="number" id="salary"
+            placeholder="Enter Your Salary">
+        </div>
+
+        <button onclick="findTax()">
+            Calculate Tax
+        </button>
+
+        <div class="result" id="output">
+
+            <h2>Tax Report</h2>
+
+            <p>Salary: <span class="highlight" id="salaryResult"></span></p>
+
+            <p>Tax Rate: <span class="highlight" id="taxRate"></span></p>
+
+            <p>Tax Amount: <span class="highlight" id="taxAmount"></span></p>
+
+            <div class="tax-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            Designed using HTML, CSS & JavaScript
+        </div>
+
+    </div>
+
+    <script>
+
+        function findTax(){
+
+            let salary =
+            Number(document.getElementById("salary").value);
+
+            let taxRate = 0;
+
+            switch(true){
+
+                case (salary > 0 && salary <= 500000):
+                    taxRate = 0;
+                    break;
+
+                case (salary > 500000 && salary <= 1000000):
+                    taxRate = 10;
+                    break;
+
+                case (salary > 1000000 && salary <= 1500000):
+                    taxRate = 20;
+                    break;
+
+                case (salary > 1500000):
+                    taxRate = 30;
+                    break;
+
+                default:
+                    alert("Please enter a valid salary");
+                    return;
+            }
+
+            let taxAmount = (salary * taxRate) / 100;
+
+            document.getElementById("output").style.display = "block";
+
+            document.getElementById("salaryResult").innerHTML =
+            `₹ ${salary}`;
+
+            document.getElementById("taxRate").innerHTML =
+            `${taxRate}%`;
+
+            document.getElementById("taxAmount").innerHTML =
+            `₹ ${taxAmount}`;
+
+            document.getElementById("progress").style.width =
+            `${taxRate * 3}%`;
+        }
+
+    </script>
+
+</body>
+</html>
